@@ -188,7 +188,7 @@ async function verLamina(c, mp) {
     abrirModal(`<div class="sobre abre"><div class="carta" style="animation:none;transform:none"><img src="${lam(mp)}" alt="${x.num}. ${esc(x.n)}"></div></div>
       ${redes(l)}`);
   } else if (l) {
-    abrirFicha(`<b>${x.num}. ${esc(x.n)}</b><p>¡Su video ya salió! ¿No tienes el código? Míralo al final del video o en el comentario fijado:</p>
+    abrirFicha(`<b>${x.num}. ${esc(x.n)}</b><p>¡Su video ya salió! ¿No tienes el código? Míralo al final del video:</p>
       ${redes(l, '')}<div class="botones"><button class="bt chico" id="aSobre">Ya tengo el código</button></div>`);
     $('#aSobre').addEventListener('click', () => { cerrarFicha(); abrirSobre(); });
   } else {
@@ -204,7 +204,7 @@ async function huella(codigo) {
 }
 
 function abrirSobre(pre = '') {
-  abrirModal(`<h3 id="mTit">🎁 Abrir sobre</h3><p>Escribe el código que sale al final del video o en su comentario fijado.</p>
+  abrirModal(`<h3 id="mTit">🎁 Abrir sobre</h3><p>Escribe el código que sale al final del video.</p>
     <form id="fSobre" autocomplete="off"><input class="campo" id="cod" placeholder="PUEBLO-XXXX" value="${esc(pre)}" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
     <div class="err" id="err"></div><button class="bt" style="font-size:17px;padding:10px 28px">Abrir</button></form>`);
   $('#modal').classList.add('arriba'); ajustarVista();
