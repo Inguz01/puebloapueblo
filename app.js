@@ -1,10 +1,10 @@
 'use strict';
 // Álbum virtual Pueblo a Pueblo — fase 1: el avance se guarda en este celular (sin cuentas).
 const CLAVE = 'pap-album-v1';
-const VER = '9';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
+const VER = '10';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
 const TT_PERFIL = 'https://www.tiktok.com/@puebloapueblo7';
 // Botones para ver el video en cada red (TikTok abre el video si hay enlace, si no el perfil).
-const redes = (l) => `<div class="redes"><span>Ver en</span>
+const redes = (l) => `<div class="redes"><span>Ver el video en</span>
   <a href="${l.v}" target="_blank" rel="noopener" class="red fb">Facebook</a>${l.yt ? `<a href="${l.yt}" target="_blank" rel="noopener" class="red yt">YouTube</a>` : ''}${l.ig ? `<a href="${l.ig}" target="_blank" rel="noopener" class="red ig">Instagram</a>` : ''}<a href="${l.tt || TT_PERFIL}" target="_blank" rel="noopener" class="red tt">TikTok</a></div>`;
 const lam = (c) => `laminas/${c}.jpg?v=${VER}`;
 const $ = (s, el = document) => el.querySelector(s);
@@ -188,8 +188,8 @@ async function verLamina(c, mp) {
     abrirModal(`<div class="sobre abre"><div class="carta" style="animation:none;transform:none"><img src="${lam(mp)}" alt="${x.num}. ${esc(x.n)}"></div></div>
       ${redes(l)}`);
   } else if (l) {
-    abrirFicha(`<b>${x.num}. ${esc(x.n)}</b><p>Su video ya salió: el código del sobre está al final.</p>
-      ${redes(l)}<div class="botones"><button class="bt chico" id="aSobre">Tengo el código</button></div>`);
+    abrirFicha(`<b>${x.num}. ${esc(x.n)}</b><p>¡Su video ya salió! ¿No tienes el código? Míralo al final del video o en el comentario fijado.</p>
+      ${redes(l)}<div class="botones"><button class="bt chico" id="aSobre">Ya tengo el código</button></div>`);
     $('#aSobre').addEventListener('click', () => { cerrarFicha(); abrirSobre(); });
   } else {
     abrirFicha(`<b>${x.num}. ${esc(x.n)}</b><p>La chiva todavía no ha llegado. ¿Eres de aquí? Cuéntanos en los comentarios.</p>`);
@@ -204,7 +204,7 @@ async function huella(codigo) {
 }
 
 function abrirSobre(pre = '') {
-  abrirModal(`<h3 id="mTit">🎁 Abrir sobre</h3><p>Escribe el código que sale al final del video.</p>
+  abrirModal(`<h3 id="mTit">🎁 Abrir sobre</h3><p>Escribe el código que sale al final del video o en su comentario fijado.</p>
     <form id="fSobre" autocomplete="off"><input class="campo" id="cod" placeholder="PUEBLO-XXXX" value="${esc(pre)}" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
     <div class="err" id="err"></div><button class="bt" style="font-size:17px;padding:10px 28px">Abrir</button></form>`);
   $('#modal').classList.add('arriba'); ajustarVista();
