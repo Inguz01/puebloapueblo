@@ -150,3 +150,8 @@ h2{font-size:15px;margin:16px 4px 8px;text-transform:uppercase;letter-spacing:.0
 .red{font-size:12.5px;font-weight:800;text-decoration:none;color:#fff;border-radius:99px;padding:6px 10px}
 .ficha .redes,.ficha .botones{margin-right:-24px}.ficha .redes{gap:4px;justify-content:center}.ficha .redes span{text-align:center}.ficha .red{font-size:12px;padding:6px 8px}
 .red.fb{background:#1877f2}.red.yt{background:#e62117}.red.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.red.tt{background:#111}
+
+.cuenta.dentro{display:block}
+.cuenta.dentro .fila{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.salir{flex:none;border:0;background:none;color:var(--cafe2);padding:4px;border-radius:8px;line-height:0;cursor:pointer}
+.salir:hover,.salir:focus-visible{background:#efe4cf;color:var(--cafe)}

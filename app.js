@@ -1,7 +1,7 @@
 'use strict';
 // Álbum virtual Pueblo a Pueblo — fase 1: el avance se guarda en este celular (sin cuentas).
 const CLAVE = 'pap-album-v1';
-const VER = '10';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
+const VER = '11';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
 const TT_PERFIL = 'https://www.tiktok.com/@puebloapueblo7';
 // Botones para ver el video en cada red (TikTok abre el video si hay enlace, si no el perfil).
 const redes = (l, et = 'Ver en') => `<div class="redes">${et ? `<span>${et}</span>` : ''}
@@ -102,8 +102,7 @@ function inicio() {
     <div class="ins-lista">${abiertos.map(item).join('')}${pronto.map(item).join('')}</div>
     <p class="nota">Toca una insignia para entrar al departamento. Las tenues aún no tienen videos.</p>
   </section>
-  <p class="aviso">Sin cuenta, tu álbum se guarda en este celular.<br>
-  <a href="privacidad.html">Tratamiento de datos y privacidad</a> · Pueblo a Pueblo®</p>`;
+  <p class="aviso"><a href="privacidad.html">Tratamiento de datos y privacidad</a> · Pueblo a Pueblo®</p>`;
   vista.querySelectorAll('.ins-lista [data-c]').forEach((el) => el.addEventListener('click', () => { location.hash = 'd/' + el.dataset.c; }));
   tipMapa(deps);
   pintarCuenta();
@@ -315,7 +314,7 @@ async function pintarCuenta() {
   const el = $('#cuenta'); if (!el || !Cuenta.activo) return;
   let u = null; try { u = await Cuenta.usuario(); } catch (e) { u = null; }
   if (u) {
-    el.innerHTML = `<section class="tarjeta cuenta"><div><b>Hola, ${esc(u.nombre || 'coleccionista')}</b><small>Sigue el recorrido de la chiva y colecciona cada pueblo.</small></div><button id="bSalir" class="btn-sec">Salir</button></section>`;
+    el.innerHTML = `<section class="tarjeta cuenta dentro"><div class="fila"><b>Hola, ${esc(u.nombre || 'coleccionista')}</b><button id="bSalir" class="salir" title="Salir" aria-label="Salir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div><small>Sigue el recorrido de la chiva y colecciona cada pueblo.</small></section>`;
     $('#bSalir').addEventListener('click', async () => { if (!confirmar()) return; await Cuenta.salir(); localStorage.removeItem(CLAVE); router(); });
   } else {
     el.innerHTML = `<section class="tarjeta cuenta"><div><b>Guarda tu álbum</b><small>Entra con tu cuenta de Google para no perder tus láminas si cambias de celular.</small></div><button id="bEntrar" class="btn-google"><span>G</span> Entrar con Google</button><p class="acepto">Al entrar con Google autorizas el tratamiento de tu nombre y correo según la <a href="privacidad.html">política de datos</a>.</p></section>`;
