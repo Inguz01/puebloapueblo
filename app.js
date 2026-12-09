@@ -1,7 +1,7 @@
 'use strict';
 // Álbum virtual Pueblo a Pueblo — fase 1: el avance se guarda en este celular (sin cuentas).
 const CLAVE = 'pap-album-v1';
-const VER = '11';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
+const VER = '12';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
 const TT_PERFIL = 'https://www.tiktok.com/@puebloapueblo7';
 // Botones para ver el video en cada red (TikTok abre el video si hay enlace, si no el perfil).
 const redes = (l, et = 'Ver en') => `<div class="redes">${et ? `<span>${et}</span>` : ''}
