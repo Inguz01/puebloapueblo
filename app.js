@@ -334,6 +334,8 @@ window.addEventListener('hashchange', router);
   try {
     [A, RESENAS] = await Promise.all([json('datos/album.json'), json('datos/resenas.json').catch(() => ({}))]);
   } catch (e) { vista.innerHTML = '<p class="ayuda">No se pudo cargar el álbum. Revisa tu conexión e intenta de nuevo.</p>'; return; }
+  // Videos programados: la lámina aparece solo cuando el video ya salió
+  for (const [k, l] of Object.entries(A.laminas)) if (l.s && Date.parse(l.s) > Date.now()) delete A.laminas[k];
   router();
   if (Cuenta.activo) {
     try {
