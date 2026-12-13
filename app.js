@@ -17,7 +17,10 @@ let pedirInstalar = null;
 const mias = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } };
 const guardar = (m) => {
   localStorage.setItem(CLAVE, JSON.stringify(m));
-  if (Cuenta.activo) Cuenta.subir(m).catch(() => { pendienteSubir = true; });
+  // Nunca se sube solo lo del celular: se une con lo de la cuenta, para no borrar láminas guardadas en otro equipo.
+  if (Cuenta.activo) Cuenta.sincronizar(m).then((todo) => {
+    if (Object.keys(todo).length !== Object.keys(m).length) { localStorage.setItem(CLAVE, JSON.stringify(todo)); router(); }
+  }).catch(() => { pendienteSubir = true; });
 };
 let pendienteSubir = false;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
