@@ -3,7 +3,9 @@
 const CLAVE = 'pap-album-v1';
 const VER = '13';  // súbelo cuando cambien las imágenes de las láminas, para que los celulares bajen las nuevas
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfEb67fmFp_pl825D6SXCf_6YJekwcFonltzeXF8XuDYdNh_A/viewform';
-const formUrl = (pueblo) => FORM + (pueblo ? '?usp=pp_url&entry.1605336201=' + encodeURIComponent(pueblo) : '');
+const FDEP = '1037459686';
+const FMUN = {"Antioquia":"1140406849","Atlántico":"1456277624","Bogotá":"1964776090","Bolívar":"602535593","Boyacá":"627775804","Caldas":"425585246","Caquetá":"986575411","Cauca":"1259879289","Cesar":"1708104015","Córdoba":"2001059808","Cundinamarca":"27123089","Chocó":"684815391","Huila":"2036793781","La Guajira":"246834615","Magdalena":"1776335920","Meta":"535127970","Nariño":"87517309","Norte de Santander":"511390596","Quindío":"1462093831","Risaralda":"744240311","Santander":"652208778","Sucre":"35500326","Tolima":"849075980","Valle del Cauca":"639598239","Arauca":"1544854744","Casanare":"41290452","Putumayo":"1958373753","San Andrés y Providencia":"391343925","Amazonas":"648291918","Guainía":"1171914747","Guaviare":"1981023976","Vaupés":"1791851115","Vichada":"1824658771"};
+const formUrl = (dep, mun) => FORM + (dep && FMUN[dep] ? '?usp=pp_url&entry.' + FDEP + '=' + encodeURIComponent(dep) + '&entry.' + FMUN[dep] + '=' + encodeURIComponent(mun) : '');
 const EXT = 'target="_blank" rel="noopener"';
 const TT_PERFIL = 'https://www.tiktok.com/@puebloapueblo7';
 // Botones para ver el video en cada red (TikTok abre el video si hay enlace, si no el perfil).
@@ -188,7 +190,7 @@ async function verLamina(c, mp) {
   const l = A.laminas[mp];
   const tengo = mias()[mp];
   const dep = (A.deptos.find((d) => d.c === c) || {}).n || '';
-  const fu = esc(formUrl(`${x.n}, ${dep}`));
+  const fu = esc(formUrl(dep, x.n));
   document.querySelectorAll('.mp.sel').forEach((e) => e.classList.remove('sel'));
   const p = document.getElementById('p' + mp); if (p) p.classList.add('sel');
   if (tengo) {
@@ -384,7 +386,7 @@ function verCuentanos() {
       ${item(`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M7 7.5c1-.6 3-1 5-1s4 .4 5 1"/></svg>`, 'Personajes y anécdotas', 'La gente que hace grande al pueblo', '#4caf50')}
     </ul>
   </section>
-  <a class="bt-hist" href="${esc(formUrl(''))}" ${EXT}>Enviar mi historia <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="bt-hist" href="${esc(formUrl())}" ${EXT}>Enviar mi historia <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <section class="pasos-c">
     <div><i>1</i><span>Llenas el formulario</span></div><em></em>
     <div><i>2</i><span>Lo revisamos</span></div><em></em>
