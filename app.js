@@ -363,7 +363,15 @@ window.addEventListener('hashchange', router);
     // Cuando sale una versión nueva, el celular la toma y recarga una sola vez.
     const habia = !!navigator.serviceWorker.controller; let recargado = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia && !recargado) { recargado = true; location.reload(); } });
-    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => {
+      r.update();
+      // Instalado como app queda abierto en segundo plano: al volver a la pantalla (y cada hora) revisa si hay versión nueva.
+      let ult = Date.now();
+      const revisar = () => { if (document.visibilityState === 'visible' && Date.now() - ult > 60000) { ult = Date.now(); r.update().catch(() => {}); } };
+      document.addEventListener('visibilitychange', revisar);
+      window.addEventListener('focus', revisar);
+      setInterval(() => { ult = 0; revisar(); }, 3600000);
+    }).catch(() => {});
   }
 })();
 
