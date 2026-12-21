@@ -207,7 +207,8 @@ async function verLamina(c, mp) {
 
 // ---------- Sobres ----------
 async function huella(codigo) {
-  const limpio = codigo.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // Los códigos no usan 0 ni 1: si alguien escribe MAICA0 o 1 por I, se entiende igual.
+  const limpio = codigo.normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/0/g, 'O').replace(/1/g, 'I');
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(A.sal + limpio));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -224,7 +225,12 @@ function abrirSobre(pre = '') {
     const v = $('#cod').value.trim();
     if (!v) return;
     let mp = null;
-    try { mp = A.sobres[await huella(v)]; } catch (err) { $('#err').textContent = 'Tu navegador no pudo revisar el código.'; return; }
+    try {
+      const h = await huella(v);
+      mp = A.sobres[h];
+      // Si el álbum quedó abierto desde antes de que saliera el video, trae los datos nuevos y vuelve a mirar.
+      if (!mp && await recargarDatos(true)) mp = A.sobres[h];
+    } catch (err) { $('#err').textContent = 'Tu navegador no pudo revisar el código.'; return; }
     if (!mp) { $('#err').textContent = 'Ese código no existe. Revisa las letras y los números.'; return; }
     const m = mias();
     const repetida = !!m[mp];
@@ -343,13 +349,32 @@ function router() {
 }
 window.addEventListener('hashchange', router);
 
+// Videos programados: la lámina aparece solo cuando el video ya salió
+function soloSalidas(d) { for (const [k, l] of Object.entries(d.laminas)) if (l.s && Date.parse(l.s) > Date.now()) delete d.laminas[k]; return d; }
+let ultDatos = Date.now();
+// Trae de nuevo datos/album.json (láminas y códigos nuevos). Devuelve true si cambió algo.
+async function recargarDatos(forzar = false) {
+  if (!forzar && Date.now() - ultDatos < 300000) return false;
+  ultDatos = Date.now();
+  try {
+    const r = await fetch('datos/album.json', { cache: 'no-store' }); if (!r.ok) return false;
+    const nuevo = soloSalidas(await r.json());
+    const cambio = JSON.stringify(Object.keys(nuevo.laminas)) !== JSON.stringify(Object.keys(A.laminas)) || Object.keys(nuevo.sobres).length !== Object.keys(A.sobres).length;
+    A = nuevo;
+    return cambio;
+  } catch (e) { return false; }
+}
+
 (async function arrancar() {
   try {
     [A, RESENAS] = await Promise.all([json('datos/album.json'), json('datos/resenas.json').catch(() => ({}))]);
   } catch (e) { vista.innerHTML = '<p class="ayuda">No se pudo cargar el álbum. Revisa tu conexión e intenta de nuevo.</p>'; return; }
-  // Videos programados: la lámina aparece solo cuando el video ya salió
-  for (const [k, l] of Object.entries(A.laminas)) if (l.s && Date.parse(l.s) > Date.now()) delete A.laminas[k];
+  soloSalidas(A);
   router();
+  // Al volver al álbum después de un rato, trae las láminas que salieron mientras tanto.
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible' && $('#modal').hidden && await recargarDatos()) router();
+  });
   if (Cuenta.activo) {
     try {
       const antes = JSON.stringify(mias());
